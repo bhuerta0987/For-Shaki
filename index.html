@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Shahruza — From Billy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --lav-bg: #f3ecff;
+      --lav-mid: #e6d7ff;
+      --lav-deep: #c7aef5;
+      --lav-accent: #8f6be8;
+      --lav-accent-dark: #7550d4;
+      --blush-bg: #ffeef4;
+      --blush-mid: #ffd6e5;
+      --blush-deep: #f5a3c2;
+      --cream-card: #fffafc;
+      --ink-plum: #332445;
+      --ink-soft: #6b5882;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-plum);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 214, 229, 0.75) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(199, 174, 245, 0.65) 0%, transparent 48%),
+        linear-gradient(155deg, var(--lav-bg) 0%, var(--blush-bg) 52%, var(--lav-mid) 100%);
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Ambient floating sparkles & hearts */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient-float {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0;
+      user-select: none;
+      animation: floatUpSoft linear infinite;
+    }
+
+    @keyframes floatUpSoft {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.6;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-105vh) rotate(14deg) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    /* Screen visibility & smooth fade/scale transition */
+    .screen-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+      transition: opacity 0.34s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen-panel.is-active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .screen-panel.is-entering {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+
+    /* Primary & secondary pill buttons */
+    .btn-lavender {
+      background: linear-gradient(135deg, #9874f0 0%, #7c56dc 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(124, 86, 220, 0.28);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-lavender:hover {
+      box-shadow: 0 11px 24px rgba(124, 86, 220, 0.36);
+    }
+
+    .btn-lavender:active {
+      transform: scale(0.96);
+    }
+
+    .btn-blush {
+      background: linear-gradient(135deg, #f384ae 0%, #e16495 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(225, 100, 149, 0.28);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .btn-blush:hover {
+      box-shadow: 0 11px 24px rgba(225, 100, 149, 0.36);
+    }
+
+    .btn-blush:active {
+      transform: scale(0.96);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink-plum);
+      border: 1.5px solid rgba(199, 174, 245, 0.65);
+      transition: background 0.2s ease, transform 0.16s ease;
+    }
+
+    .btn-soft:hover {
+      background: #ffffff;
+    }
+
+    .btn-soft:active {
+      transform: scale(0.96);
+    }
+
+    /* Gentle bobbing & dancing cat keyframes */
+    .gentle-bob {
+      animation: gentleBob 3s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .cat-dance-groove {
+      animation: catGroove 0.95s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .cat-dance-hop {
+      animation: catHop 0.85s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .cat-dance-sway {
+      animation: catSway 1.15s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .cat-dance-twirl {
+      animation: catTwirl 1.1s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes catGroove {
+      0%, 100% { transform: translateY(0) rotate(-4deg) scaleX(1.03) scaleY(0.97); }
+      50% { transform: translateY(-10px) rotate(4deg) scaleX(0.97) scaleY(1.03); }
+    }
+
+    @keyframes catHop {
+      0%, 100% { transform: translateY(0) scaleY(0.94); }
+      45% { transform: translateY(-15px) scaleY(1.04); }
+    }
+
+    @keyframes catSway {
+      0%, 100% { transform: rotate(-7deg) translateX(-4px); }
+      50% { transform: rotate(7deg) translateX(4px); }
+    }
+
+    @keyframes catTwirl {
+      0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+      50% { transform: translateY(-11px) rotate(6deg) scale(1.04); }
+    }
+
+    .paw-wave-left {
+      animation: pawWaveL 0.48s ease-in-out infinite alternate;
+      transform-origin: 62px 104px;
+    }
+
+    .paw-wave-right {
+      animation: pawWaveR 0.48s ease-in-out infinite alternate;
+      transform-origin: 118px 104px;
+    }
+
+    @keyframes pawWaveL {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(24deg); }
+    }
+
+    @keyframes pawWaveR {
+      0% { transform: rotate(16deg); }
+      100% { transform: rotate(-24deg); }
+    }
+
+    /* Pastel Envelope & Opening Flap Animation */
+    .envelope-wrapper {
+      position: relative;
+      width: min(270px, 76vw);
+      height: 174px;
+      margin: 0 auto;
+    }
+
+    .envelope-pocket {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #ffeef4 0%, #f3ecff 55%, #e6d7ff 100%);
+      border: 2px solid rgba(199, 174, 245, 0.7);
+      box-shadow: 0 14px 30px rgba(117, 80, 212, 0.16);
+      overflow: hidden;
+    }
+
+    .envelope-fold-left {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 52% 55%, 0 100%);
+      background: linear-gradient(135deg, #fff6fa 0%, #ffd6e5 100%);
+    }
+
+    .envelope-fold-right {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(100% 0, 48% 55%, 100% 100%);
+      background: linear-gradient(225deg, #fff6fa 0%, #ffd6e5 100%);
+    }
+
+    .envelope-fold-bottom {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      background: linear-gradient(180deg, #f8e8f2 0%, #e6d7ff 100%);
+    }
+
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 102px;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      background: linear-gradient(180deg, #fffafc 0%, #ffd6e5 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.35, 0.64, 1), opacity 0.4s ease;
+      z-index: 5;
+      filter: drop-shadow(0 4px 8px rgba(117, 80, 212, 0.14));
+    }
+
+    .envelope-wrapper.is-opening .envelope-top-flap {
+      transform: rotateX(175deg);
+      opacity: 0.75;
+    }
+
+    .envelope-letter-peek {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      height: 124px;
+      background: var(--cream-card);
+      border-radius: 14px;
+      border: 1.5px solid rgba(199, 174, 245, 0.55);
+      padding: 14px;
+      z-index: 2;
+      transform: translateY(44px);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, opacity 0.4s ease 0.14s;
+    }
+
+    .envelope-wrapper.is-opening .envelope-letter-peek {
+      transform: translateY(-48px);
+      opacity: 1;
+      z-index: 7;
+    }
+
+    .envelope-wax-heart {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #ff9fc3 0%, #e16495 75%, #c24677 100%);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(225, 100, 149, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.15rem;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .envelope-wrapper.is-opening .envelope-wax-heart {
+      transform: translateX(-50%) scale(1.3);
+      opacity: 0;
+    }
+
+    /* Blinking typewriter caret */
+    .typewriter-caret::after {
+      content: "|";
+      color: #8f6be8;
+      font-weight: 700;
+      margin-left: 2px;
+      animation: blinkCaret 0.8s steps(1) infinite;
+    }
+
+    @keyframes blinkCaret {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="py-4 px-3 sm:py-6 sm:px-4 flex flex-col items-center justify-between">
+  <!-- Ambient Floating Sparkles & Hearts -->
+  <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Centered Responsive App Container (max-width: 560px) -->
+  <div class="relative z-10 w-full max-w-[560px] flex flex-col gap-3.5 my-auto">
+
+    <!-- Persistent Top Soundtrack Bar -->
+    <header class="w-full rounded-3xl bg-[#fffafc]/95 backdrop-blur-md border border-[#c7aef5]/60 shadow-[0_10px_28px_rgba(117,80,212,0.1)] px-4 py-3 flex flex-col gap-2.5">
+      <div class="w-full flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#e6d7ff] to-[#ffd6e5] flex items-center justify-center text-lg shrink-0 shadow-inner" aria-hidden="true">
+            🌙
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <p id="trackTitleDisplay" class="text-xs sm:text-sm font-bold text-[#332445] truncate">
+                Feist — My Moon My Man
+              </p>
+              <span id="audioStatusBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-[#f3ecff] text-[#7550d4] border border-[#c7aef5]/60 shrink-0">
+                Ready
+              </span>
+            </div>
+            <p id="audioHelperSubtext" class="text-[11px] text-[#6b5882] truncate">
+              Starts when you click Start → or ▶ Play
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="audioToggleBtn"
+            class="btn-lavender px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1 cursor-pointer"
+            aria-pressed="false"
+          >
+            <span id="audioToggleLabel">▶ Play</span>
+          </button>
+
+          <label
+            for="audioFileInput"
+            class="btn-soft px-3 py-2 rounded-full text-xs font-bold flex items-center gap-1 cursor-pointer"
+            title="Choose a local audio file fallback"
+          >
+            <span aria-hidden="true">📁</span>
+            <span>File</span>
+          </label>
+          <input
+            type="file"
+            id="audioFileInput"
+            accept="audio/*"
+            class="hidden"
+          />
+        </div>
+      </div>
+
+      <!-- Native <audio controls src="..."> Fallback Inside Soundtrack Bar -->
+      <div id="audioFallbackContainer" class="hidden w-full pt-2 border-t border-[#e6d7ff]">
+        <audio
+          id="directFallbackAudio"
+          src="https://raw.githubusercontent.com/bhuerta0987/AudioTranscriberAI_Feist---My-Moon-My-Man-Lyrics-.mp3.mp3/main/AudioTranscriberAI_Feist%20-%20My%20Moon%20My%20Man%20(Lyrics).mp3.mp3"
+          controls
+          preload="metadata"
+          class="w-full h-9 rounded-xl"
+        ></audio>
+      </div>
+    </header>
+
+    <!-- Main Card Stage -->
+    <main class="w-full rounded-[32px] bg-[#fffafc]/95 backdrop-blur-md border border-[#c7aef5]/65 shadow-[0_18px_46px_rgba(51,36,69,0.12)] p-5 sm:p-7">
+
+      <!-- =========================================================
+           SCREEN 0: INTRO GREETING & EDIT NAMES
+           ========================================================= -->
+      <section id="screen-0" class="screen-panel is-active text-center">
+        <!-- Cute Pastel Cat & Hearts Illustration -->
+        <div class="gentle-bob flex justify-center mb-3" aria-hidden="true">
+          <svg width="164" height="126" viewBox="0 0 200 154" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="142" rx="64" ry="8" fill="#e6d7ff" />
+            <!-- Left Blush Kitten -->
+            <path d="M46 66 L40 34 L68 50 Z" fill="#ffd6e5" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M94 66 L100 34 L72 50 Z" fill="#ffd6e5" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+            <ellipse cx="70" cy="82" rx="34" ry="29" fill="#ffeef4" stroke="#332445" stroke-width="2.5" />
+            <path d="M46 108 C40 124 44 138 54 140 L86 140 C96 138 100 124 94 108 Z" fill="#ffeef4" stroke="#332445" stroke-width="2.5" />
+            <circle cx="58" cy="79" r="3.6" fill="#332445" />
+            <circle cx="82" cy="79" r="3.6" fill="#332445" />
+            <ellipse cx="50" cy="86" rx="6" ry="3.8" fill="#f5a3c2" opacity="0.65" />
+            <ellipse cx="90" cy="86" rx="6" ry="3.8" fill="#f5a3c2" opacity="0.65" />
+            <path d="M65 88 Q70 93 75 88" stroke="#332445" stroke-width="2.3" fill="none" stroke-linecap="round" />
+            <!-- Right Lavender Kitten -->
+            <path d="M106 68 L100 36 L128 52 Z" fill="#e6d7ff" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M154 68 L160 36 L132 52 Z" fill="#e6d7ff" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+            <ellipse cx="130" cy="84" rx="34" ry="29" fill="#f3ecff" stroke="#332445" stroke-width="2.5" />
+            <path d="M106 110 C100 125 104 138 114 140 L146 140 C156 138 160 125 154 110 Z" fill="#f3ecff" stroke="#332445" stroke-width="2.5" />
+            <circle cx="118" cy="81" r="3.6" fill="#332445" />
+            <circle cx="142" cy="81" r="3.6" fill="#332445" />
+            <ellipse cx="110" cy="88" rx="6" ry="3.8" fill="#f5a3c2" opacity="0.65" />
+            <ellipse cx="150" cy="88" rx="6" ry="3.8" fill="#f5a3c2" opacity="0.65" />
+            <path d="M125 90 Q130 95 135 90" stroke="#332445" stroke-width="2.3" fill="none" stroke-linecap="round" />
+            <!-- Floating Heart Between Them -->
+            <path d="M100 28 C94 20 82 26 87 36 C91 43 100 49 100 49 C100 49 109 43 113 36 C118 26 106 20 100 28 Z" fill="#f5a3c2" stroke="#332445" stroke-width="2" />
+          </svg>
+        </div>
+
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#ffeef4] border border-[#ffd6e5] text-xs font-bold text-[#c24677] tracking-wide mb-2">
+          From <span class="sender-name-text">Billy</span> • Made With Care
+        </span>
+
+        <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#332445] tracking-tight mb-2.5">
+          For <span class="her-name-text">Shahruza</span> 💜
+        </h1>
+
+        <p class="text-sm sm:text-base text-[#6b5882] leading-relaxed max-w-[420px] mx-auto mb-5">
+          I put together this little space just for you — an honest apology, a silly cat dance to brighten your mood, and a few favorite memories I hold close.
+        </p>
+
+        <!-- Inline Edit Names Toggle Panel -->
+        <div class="mb-5">
+          <button
+            type="button"
+            id="toggleEditNamesBtn"
+            class="btn-soft px-4 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            aria-expanded="false"
+            aria-controls="editNamesDrawer"
+          >
+            <span>✎ Edit Names</span>
+          </button>
+
+          <div
+            id="editNamesDrawer"
+            class="hidden mt-3 p-4 rounded-2xl bg-[#f3ecff]/80 border border-[#c7aef5] text-left max-w-[400px] mx-auto space-y-3"
+          >
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="herNameInput" class="block text-[11px] font-bold text-[#332445] mb-1">
+                  Her Name
+                </label>
+                <input
+                  type="text"
+                  id="herNameInput"
+                  maxlength="40"
+                  placeholder="Shahruza"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-[#c7aef5] text-xs font-semibold text-[#332445] focus:outline-none focus:border-[#8f6be8]"
+                />
+              </div>
+              <div>
+                <label for="yourNameInput" class="block text-[11px] font-bold text-[#332445] mb-1">
+                  Your Name
+                </label>
+                <input
+                  type="text"
+                  id="yourNameInput"
+                  maxlength="40"
+                  placeholder="Billy"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-[#c7aef5] text-xs font-semibold text-[#332445] focus:outline-none focus:border-[#8f6be8]"
+                />
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-[#6b5882]">Saves automatically</span>
+              <button
+                type="button"
+                id="closeEditNamesBtn"
+                class="btn-lavender px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <button
+            type="button"
+            id="btnStartStory"
+            class="btn-lavender px-8 py-3.5 rounded-full text-sm sm:text-base font-bold inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span>Start</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 1: APOLOGY PART 1 (TYPEWRITER)
+           ========================================================= -->
+      <section id="screen-1" class="screen-panel text-center">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f3ecff] border border-[#e6d7ff] text-[11px] font-bold text-[#7550d4] mb-3">
+          <span>Step 1 of 6</span>
+          <span>•</span>
+          <span>Honest Reflection</span>
+        </div>
+
+        <div class="gentle-bob flex justify-center mb-3" aria-hidden="true">
+          <svg width="124" height="110" viewBox="0 0 150 135" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="14" width="110" height="106" rx="24" fill="#ffeef4" stroke="#ffd6e5" stroke-width="2.5" />
+            <path d="M42 54 L36 26 L62 42 Z" fill="#ffffff" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M108 54 L114 26 L88 42 Z" fill="#ffffff" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+            <ellipse cx="75" cy="70" rx="38" ry="31" fill="#ffffff" stroke="#332445" stroke-width="2.5" />
+            <circle cx="60" cy="68" r="5" fill="#332445" />
+            <circle cx="58.5" cy="66.2" r="1.8" fill="#ffffff" />
+            <circle cx="90" cy="68" r="5" fill="#332445" />
+            <circle cx="88.5" cy="66.2" r="1.8" fill="#ffffff" />
+            <ellipse cx="51" cy="76" rx="7" ry="4" fill="#f5a3c2" opacity="0.6" />
+            <ellipse cx="99" cy="76" rx="7" ry="4" fill="#f5a3c2" opacity="0.6" />
+            <path d="M70 81 Q75 77 80 81" stroke="#332445" stroke-width="2.3" fill="none" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#332445] mb-3">
+          Owning My Mistakes
+        </h2>
+
+        <!-- Scrollable, spacious container so longer messages fit cleanly on mobile and desktop -->
+        <div class="rounded-2xl bg-[#f3ecff]/65 border border-[#e6d7ff] p-4 sm:p-5 mb-6 max-h-[270px] sm:max-h-[320px] overflow-y-auto flex items-start justify-center text-left">
+          <p
+            id="apologyText1"
+            class="text-xs sm:text-[14px] text-[#332445] leading-relaxed font-medium w-full break-words"
+          ></p>
+        </div>
+
+        <div class="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            id="btnS1Back"
+            class="btn-soft px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            ← Back
+          </button>
+          <button
+            type="button"
+            id="btnS1Next"
+            class="btn-lavender px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Next</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 2: APOLOGY PART 2 (TYPEWRITER)
+           ========================================================= -->
+      <section id="screen-2" class="screen-panel text-center">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffeef4] border border-[#ffd6e5] text-[11px] font-bold text-[#c24677] mb-3">
+          <span>Step 2 of 6</span>
+          <span>•</span>
+          <span>My Promise To You</span>
+        </div>
+
+        <div class="gentle-bob flex justify-center mb-3" aria-hidden="true">
+          <svg width="124" height="110" viewBox="0 0 150 135" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="14" width="110" height="106" rx="24" fill="#f3ecff" stroke="#e6d7ff" stroke-width="2.5" />
+            <path d="M42 54 L36 26 L62 42 Z" fill="#fffafc" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M108 54 L114 26 L88 42 Z" fill="#fffafc" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+            <ellipse cx="75" cy="70" rx="38" ry="31" fill="#fffafc" stroke="#332445" stroke-width="2.5" />
+            <path d="M55 68 Q60 62 65 68" stroke="#332445" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            <path d="M85 68 Q90 62 95 68" stroke="#332445" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            <ellipse cx="51" cy="76" rx="7" ry="4" fill="#f5a3c2" opacity="0.65" />
+            <ellipse cx="99" cy="76" rx="7" ry="4" fill="#f5a3c2" opacity="0.65" />
+            <path d="M69 79 Q75 85 81 79" stroke="#332445" stroke-width="2.3" fill="none" stroke-linecap="round" />
+            <path d="M75 94 C71 89 63 92 66 99 C68 103 75 108 75 108 C75 108 82 103 84 99 C87 92 79 89 75 94 Z" fill="#f5a3c2" />
+          </svg>
+        </div>
+
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#332445] mb-3">
+          Patience, Listening &amp; Care
+        </h2>
+
+        <div class="rounded-2xl bg-[#ffeef4]/70 border border-[#ffd6e5] p-4 sm:p-5 mb-6 max-h-[270px] sm:max-h-[320px] overflow-y-auto flex items-start justify-center text-left">
+          <p
+            id="apologyText2"
+            class="text-xs sm:text-[14px] text-[#332445] leading-relaxed font-medium w-full break-words"
+          ></p>
+        </div>
+
+        <div class="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            id="btnS2Back"
+            class="btn-soft px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            ← Back
+          </button>
+          <button
+            type="button"
+            id="btnS2Next"
+            class="btn-lavender px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Next</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 3: 4-SLIDE DANCING CAT SEQUENCE
+           ========================================================= -->
+      <section id="screen-3" class="screen-panel text-center">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="catDanceCounterBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-[#f3ecff] border border-[#c7aef5]/70 text-xs font-bold text-[#7550d4]">
+            Cat Dance 1 of 4
+          </span>
+          <div id="catDanceDots" class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="cat-dot h-2 w-6 rounded-full bg-[#8f6be8] transition-all"></span>
+            <span class="cat-dot h-2 w-2 rounded-full bg-[#e6d7ff] transition-all"></span>
+            <span class="cat-dot h-2 w-2 rounded-full bg-[#e6d7ff] transition-all"></span>
+            <span class="cat-dot h-2 w-2 rounded-full bg-[#e6d7ff] transition-all"></span>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-b from-[#f3ecff]/85 to-[#ffeef4]/85 border border-[#e6d7ff] p-4 sm:p-5 mb-5">
+          <!-- Animated Dancing Cat SVG -->
+          <div class="flex justify-center my-1" aria-hidden="true">
+            <svg width="168" height="142" viewBox="0 0 180 156" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="90" cy="144" rx="46" ry="7" fill="#c7aef5" opacity="0.5" />
+              <g id="dancingCatRig" class="cat-dance-groove">
+                <!-- Tail -->
+                <path id="catDanceTail" d="M122 126 C148 122 156 96 142 82" stroke="#8f6be8" stroke-width="8" stroke-linecap="round" fill="none" />
+                <circle id="catDanceTailTip" cx="142" cy="82" r="5" fill="#f5a3c2" />
+
+                <!-- Waving Paws -->
+                <g class="paw-wave-left">
+                  <path d="M62 104 Q40 86 34 68" stroke="#8f6be8" stroke-width="8.5" stroke-linecap="round" fill="none" />
+                  <circle cx="34" cy="67" r="6.5" fill="#fffafc" stroke="#332445" stroke-width="2.3" />
+                </g>
+                <g class="paw-wave-right">
+                  <path d="M118 104 Q140 86 146 68" stroke="#8f6be8" stroke-width="8.5" stroke-linecap="round" fill="none" />
+                  <circle cx="146" cy="67" r="6.5" fill="#fffafc" stroke="#332445" stroke-width="2.3" />
+                </g>
+
+                <!-- Feet -->
+                <ellipse cx="70" cy="136" rx="12" ry="7" fill="#fffafc" stroke="#332445" stroke-width="2.4" />
+                <ellipse cx="110" cy="136" rx="12" ry="7" fill="#fffafc" stroke="#332445" stroke-width="2.4" />
+
+                <!-- Torso -->
+                <ellipse id="catDanceTorso" cx="90" cy="112" rx="29" ry="25" fill="#e6d7ff" stroke="#332445" stroke-width="2.5" />
+                <ellipse cx="90" cy="114" rx="16" ry="15" fill="#fffafc" />
+                <path d="M90 107 C86 103 80 106 82 112 C84 116 90 120 90 120 C90 120 96 116 98 112 C100 106 94 103 90 107 Z" fill="#f5a3c2" />
+
+                <!-- Ears -->
+                <path id="catDanceEarL" d="M58 62 L51 30 L80 46 Z" fill="#e6d7ff" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M61 57 L57 37 L75 47 Z" fill="#ffd6e5" />
+                <path id="catDanceEarR" d="M122 62 L129 30 L100 46 Z" fill="#e6d7ff" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M119 57 L123 37 L105 47 Z" fill="#ffd6e5" />
+
+                <!-- Head -->
+                <ellipse id="catDanceHead" cx="90" cy="74" rx="42" ry="33" fill="#e6d7ff" stroke="#332445" stroke-width="2.5" />
+
+                <!-- Optional Flower Crown -->
+                <g id="catDanceCrown" opacity="0">
+                  <circle cx="75" cy="43" r="5.5" fill="#ffd6e5" stroke="#332445" stroke-width="1.5" />
+                  <circle cx="90" cy="40" r="6.5" fill="#f5a3c2" stroke="#332445" stroke-width="1.5" />
+                  <circle cx="105" cy="43" r="5.5" fill="#ffd6e5" stroke="#332445" stroke-width="1.5" />
+                </g>
+
+                <!-- Happy Face -->
+                <ellipse cx="90" cy="82" rx="18" ry="12" fill="#fffafc" />
+                <ellipse cx="62" cy="82" rx="7.5" ry="4.5" fill="#f5a3c2" opacity="0.65" />
+                <ellipse cx="118" cy="82" rx="7.5" ry="4.5" fill="#f5a3c2" opacity="0.65" />
+                <path d="M68 72 Q74 65 80 72" stroke="#332445" stroke-width="2.6" fill="none" stroke-linecap="round" />
+                <path d="M100 72 Q106 65 112 72" stroke="#332445" stroke-width="2.6" fill="none" stroke-linecap="round" />
+                <polygon points="87,79 93,79 90,83" fill="#e16495" />
+                <path d="M82 86 Q90 93 98 86" stroke="#332445" stroke-width="2.4" fill="none" stroke-linecap="round" />
+
+                <!-- Musical Sparkles -->
+                <text id="catDanceSparkleL" x="16" y="42" font-size="18" fill="#7550d4">♪</text>
+                <text id="catDanceSparkleR" x="148" y="38" font-size="18" fill="#e16495">✦</text>
+              </g>
+            </svg>
+          </div>
+
+          <h2 id="catDanceTitle" class="font-serif-display text-xl sm:text-2xl font-bold text-[#332445] mb-1.5">
+            Peace-Offering Wiggle 💃
+          </h2>
+          <p id="catDanceCaption" class="text-xs sm:text-sm text-[#6b5882] leading-relaxed max-w-[380px] mx-auto min-h-[44px]">
+            Doing a tiny goofy dance hoping to soften your day and earn a tiny smile.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            id="btnPrevCat"
+            class="btn-soft px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            ← Prev Cat
+          </button>
+
+          <button
+            type="button"
+            id="btnNextCat"
+            class="btn-lavender px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span id="btnNextCatLabel">Next Cat →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 4: PASTEL ENVELOPE + STRIPED TABBY CAT WITH ROSES
+           ========================================================= -->
+      <section id="screen-4" class="screen-panel text-center">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#ffeef4] border border-[#ffd6e5] text-xs font-bold text-[#c24677] mb-3">
+          Special Delivery For <span class="her-name-text">Shahruza</span>
+        </span>
+
+        <!-- Pastel Envelope Illustration -->
+        <div id="pastelEnvelope" class="envelope-wrapper mb-4" aria-label="Pastel blush and lavender envelope">
+          <div class="envelope-letter-peek" aria-hidden="true">
+            <div class="h-2 w-24 rounded-full bg-[#e6d7ff] mb-2"></div>
+            <div class="h-1.5 w-full rounded-full bg-[#f3ecff] mb-1.5"></div>
+            <div class="h-1.5 w-4/5 rounded-full bg-[#f3ecff] mb-2"></div>
+            <div class="text-sm">💜 🌸 💌</div>
+          </div>
+
+          <div class="envelope-pocket">
+            <div class="envelope-fold-left"></div>
+            <div class="envelope-fold-right"></div>
+            <div class="envelope-fold-bottom"></div>
+          </div>
+          <div class="envelope-top-flap"></div>
+          <div class="envelope-wax-heart" aria-hidden="true">♥</div>
+        </div>
+
+        <!-- Striped Tabby Cat Holding Bouquet of Pink Roses -->
+        <div class="gentle-bob flex justify-center mb-3" aria-hidden="true">
+          <svg width="176" height="148" viewBox="0 0 210 180" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tabbyFur" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c4b5b0" />
+                <stop offset="55%" stop-color="#a2928e" />
+                <stop offset="100%" stop-color="#847572" />
+              </linearGradient>
+              <radialGradient id="pinkRoseGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffd6e5" />
+                <stop offset="65%" stop-color="#f5a3c2" />
+                <stop offset="100%" stop-color="#e16495" />
+              </radialGradient>
+            </defs>
+
+            <ellipse cx="105" cy="168" rx="62" ry="8" fill="#e6d7ff" />
+            <!-- Striped Tail -->
+            <path d="M138 144 C168 140 176 110 162 92" stroke="url(#tabbyFur)" stroke-width="12" stroke-linecap="round" fill="none" />
+            <path d="M153 131 Q160 128 164 132" stroke="#5c4e4c" stroke-width="3.5" stroke-linecap="round" fill="none" />
+            <path d="M164 114 Q171 112 174 117" stroke="#5c4e4c" stroke-width="3.5" stroke-linecap="round" fill="none" />
+
+            <!-- Body -->
+            <path d="M62 110 C52 134 56 160 70 164 L140 164 C154 160 158 134 148 110 Z" fill="url(#tabbyFur)" stroke="#332445" stroke-width="2.5" />
+            <path d="M84 112 C80 132 84 150 105 152 C126 150 130 132 126 112 C116 120 94 120 84 112 Z" fill="#fffafc" />
+            <!-- Tabby Body Stripes -->
+            <path d="M63 125 Q74 127 80 125" stroke="#5c4e4c" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M61 139 Q73 141 80 138" stroke="#5c4e4c" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M130 125 Q138 127 147 125" stroke="#5c4e4c" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M130 138 Q139 141 149 139" stroke="#5c4e4c" stroke-width="3" stroke-linecap="round" fill="none" />
+
+            <!-- Paws -->
+            <ellipse cx="76" cy="163" rx="16" ry="7.5" fill="#fffafc" stroke="#332445" stroke-width="2.4" />
+            <ellipse cx="134" cy="163" rx="16" ry="7.5" fill="#fffafc" stroke="#332445" stroke-width="2.4" />
+
+            <!-- Ears -->
+            <path d="M64 64 L56 24 L92 46 Z" fill="url(#tabbyFur)" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M68 58 L63 33 L85 47 Z" fill="#ffd6e5" />
+            <path d="M146 64 L154 24 L118 46 Z" fill="url(#tabbyFur)" stroke="#332445" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M142 58 L147 33 L125 47 Z" fill="#ffd6e5" />
+
+            <!-- Head -->
+            <ellipse cx="105" cy="80" rx="50" ry="40" fill="url(#tabbyFur)" stroke="#332445" stroke-width="2.5" />
+            <ellipse cx="105" cy="92" rx="22" ry="15" fill="#fffafc" />
+
+            <!-- Forehead & Cheek Tabby Stripes -->
+            <path d="M97 44 L100 58 M105 43 L105 59 M113 44 L110 58" stroke="#5c4e4c" stroke-width="3" stroke-linecap="round" />
+            <path d="M58 80 L71 82 M59 89 L72 89" stroke="#5c4e4c" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M152 80 L139 82 M151 89 L138 89" stroke="#5c4e4c" stroke-width="3" stroke-linecap="round" fill="none" />
+
+            <!-- Blush & Eyes -->
+            <ellipse cx="72" cy="93" rx="8.5" ry="5" fill="#f5a3c2" opacity="0.65" />
+            <ellipse cx="138" cy="93" rx="8.5" ry="5" fill="#f5a3c2" opacity="0.65" />
+            <ellipse cx="83" cy="78" rx="8" ry="9" fill="#332445" />
+            <circle cx="80.5" cy="75" r="3.2" fill="#ffffff" />
+            <ellipse cx="127" cy="78" rx="8" ry="9" fill="#332445" />
+            <circle cx="124.5" cy="75" r="3.2" fill="#ffffff" />
+            <polygon points="100,86 110,86 105,92" fill="#e16495" />
+            <path d="M97 96 Q101 101 105 95 Q109 101 113 96" stroke="#332445" stroke-width="2.3" fill="none" stroke-linecap="round" />
+
+            <!-- Bouquet of Pink Roses -->
+            <g>
+              <path d="M92 140 L86 115 M105 142 L105 111 M118 140 L124 116" stroke="#6aa678" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              <ellipse cx="81" cy="126" rx="9" ry="4.5" transform="rotate(-28 81 126)" fill="#7ec28d" />
+              <ellipse cx="129" cy="126" rx="9" ry="4.5" transform="rotate(28 129 126)" fill="#7ec28d" />
+              <circle cx="86" cy="109" r="11" fill="url(#pinkRoseGrad)" stroke="#c24677" stroke-width="1.5" />
+              <path d="M81 108 Q86 103 91 108 Q88 113 83 111" fill="none" stroke="#a63360" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="105" cy="104" r="13" fill="url(#pinkRoseGrad)" stroke="#c24677" stroke-width="1.6" />
+              <path d="M99 103 Q105 97 111 103 Q108 109 102 107" fill="none" stroke="#a63360" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="124" cy="109" r="11" fill="url(#pinkRoseGrad)" stroke="#c24677" stroke-width="1.5" />
+              <path d="M119 108 Q124 103 129 108 Q126 113 121 111" fill="none" stroke="#a63360" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Front Paws Holding Bouquet -->
+            <ellipse cx="88" cy="132" rx="11" ry="8" fill="#fffafc" stroke="#332445" stroke-width="2.4" />
+            <ellipse cx="122" cy="132" rx="11" ry="8" fill="#fffafc" stroke="#332445" stroke-width="2.4" />
+          </svg>
+        </div>
+
+        <p class="text-xs sm:text-sm text-[#6b5882] mb-5 max-w-[360px] mx-auto">
+          A little tabby messenger brought pink roses and a sealed letter from <span class="sender-name-text font-bold text-[#332445]">Billy</span>.
+        </p>
+
+        <div class="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            id="btnS4Back"
+            class="btn-soft px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            ← Back
+          </button>
+          <button
+            type="button"
+            id="btnOpenEnvelope"
+            class="btn-blush px-7 py-3 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Open Envelope 💌</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 5: THE APOLOGY LETTER (CREAM STATIONERY)
+           ========================================================= -->
+      <section id="screen-5" class="screen-panel">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#f3ecff] border border-[#e6d7ff] text-[11px] font-bold text-[#7550d4]">
+            A Letter For <span class="her-name-text ml-1">Shahruza</span>
+          </span>
+          <button
+            type="button"
+            id="toggleEditLetterBtn"
+            class="btn-soft px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+            aria-expanded="false"
+            aria-controls="editLetterDrawer"
+          >
+            Edit Letter ✎
+          </button>
+        </div>
+
+        <!-- Inline Edit Letter Drawer -->
+        <div
+          id="editLetterDrawer"
+          class="hidden mb-3.5 p-3.5 rounded-2xl bg-[#f3ecff]/85 border border-[#c7aef5] space-y-2.5"
+        >
+          <label for="letterBodyInput" class="block text-xs font-bold text-[#332445]">
+            Customize Letter Message
+          </label>
+          <textarea
+            id="letterBodyInput"
+            rows="5"
+            class="w-full p-3 rounded-xl bg-white border border-[#c7aef5] text-xs sm:text-sm text-[#332445] leading-relaxed focus:outline-none focus:border-[#8f6be8]"
+          ></textarea>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-[#6b5882]">Saved automatically to this browser</span>
+            <button
+              type="button"
+              id="closeEditLetterBtn"
+              class="btn-lavender px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+
+        <!-- Cream Stationery Card -->
+        <div class="rounded-3xl bg-gradient-to-b from-[#fffdf9] to-[#fff7f0] border border-[#f5a3c2]/45 shadow-[0_10px_26px_rgba(51,36,69,0.07)] p-5 sm:p-6 mb-5 max-h-[340px] sm:max-h-[400px] overflow-y-auto">
+          <p class="font-serif-display text-xl sm:text-2xl font-bold text-[#332445] mb-1">
+            Dearest <span class="her-name-text">Shahruza</span>, 💜
+          </p>
+          <p class="text-xs italic text-[#6b5882] mb-3.5">
+            Written honestly from <span class="sender-name-text">Billy</span>
+          </p>
+
+          <p
+            id="letterDisplayBody"
+            class="text-xs sm:text-[14px] text-[#332445] leading-relaxed whitespace-pre-line font-medium"
+          ></p>
+
+          <div class="mt-4 pt-3 border-t border-[#ffd6e5]/80 flex items-center justify-between">
+            <span class="text-xs text-[#c24677] font-bold">🌸 Always rooting for your smile</span>
+            <p class="font-serif-display text-base font-bold text-[#332445]">
+              Love, <span class="sender-name-text">Billy</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            id="btnS5Back"
+            class="btn-soft px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            ← Back
+          </button>
+          <button
+            type="button"
+            id="btnSeeMemories"
+            class="btn-lavender px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>See Our Memories</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 6: 4-CARD MEMORY CAROUSEL
+           ========================================================= -->
+      <section id="screen-6" class="screen-panel text-center">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span id="memoryCounterBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-[#ffeef4] border border-[#ffd6e5] text-xs font-bold text-[#c24677]">
+            Memory 1 of 4
+          </span>
+          <div id="memoryDotsRow" class="flex items-center gap-1.5">
+            <button type="button" data-mem-idx="0" aria-label="Memory 1" class="mem-dot h-2.5 w-6 rounded-full bg-[#8f6be8] transition-all cursor-pointer"></button>
+            <button type="button" data-mem-idx="1" aria-label="Memory 2" class="mem-dot h-2.5 w-2.5 rounded-full bg-[#e6d7ff] transition-all cursor-pointer"></button>
+            <button type="button" data-mem-idx="2" aria-label="Memory 3" class="mem-dot h-2.5 w-2.5 rounded-full bg-[#e6d7ff] transition-all cursor-pointer"></button>
+            <button type="button" data-mem-idx="3" aria-label="Memory 4" class="mem-dot h-2.5 w-2.5 rounded-full bg-[#e6d7ff] transition-all cursor-pointer"></button>
+          </div>
+        </div>
+
+        <h2 class="font-serif-display text-2xl font-bold text-[#332445] mb-3">
+          Moments With You, <span class="her-name-text">Shahruza</span> 💜
+        </h2>
+
+        <!-- Active Memory Card -->
+        <div class="rounded-3xl bg-gradient-to-b from-[#f3ecff]/60 to-[#ffeef4]/60 border border-[#c7aef5]/65 p-4 mb-4 text-left">
+          <!-- Photo Frame -->
+          <div class="relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden bg-[#f3ecff] border border-[#e6d7ff] shadow-inner mb-3">
+            <img
+              id="memoryPhotoDisplay"
+              src="https://raw.githubusercontent.com/bhuerta0987/AudioTranscriberAI_Feist---My-Moon-My-Man-Lyrics-.mp3.mp3/main/IMG_4983.jpeg"
+              alt="Memory 1"
+              class="w-full h-full object-cover block"
+            />
+            <!-- Graceful Offline/Error Fallback Overlay -->
+            <div
+              id="memoryPhotoFallback"
+              class="hidden absolute inset-0 bg-gradient-to-br from-[#f3ecff] via-[#ffeef4] to-[#e6d7ff] flex flex-col items-center justify-center p-4 text-center"
+            >
+              <span class="text-3xl mb-1.5">🌸</span>
+              <p class="text-xs font-bold text-[#332445]">Memory Photo</p>
+              <p class="text-[11px] text-[#6b5882]">Tap + Photo below to choose an image</p>
+            </div>
+
+            <!-- Swap Photo Button -->
+            <label
+              for="memoryPhotoFileInput"
+              class="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-full bg-[#fffafc]/95 hover:bg-white text-[#7550d4] text-xs font-bold border border-[#c7aef5] shadow-md cursor-pointer inline-flex items-center gap-1"
+            >
+              <span>+ Photo</span>
+            </label>
+            <input
+              type="file"
+              id="memoryPhotoFileInput"
+              accept="image/*"
+              class="hidden"
+            />
+          </div>
+
+          <!-- Editable Memory Title/Caption -->
+          <div class="mb-2.5">
+            <label for="memoryTitleInput" class="block text-[11px] font-bold text-[#6b5882] mb-1">
+              Memory Title / Caption
+            </label>
+            <input
+              type="text"
+              id="memoryTitleInput"
+              maxlength="70"
+              placeholder="Memory title..."
+              class="w-full px-3 py-2 rounded-xl bg-white/95 border border-[#c7aef5]/80 text-xs sm:text-sm font-bold text-[#332445] focus:outline-none focus:border-[#8f6be8]"
+            />
+          </div>
+
+          <!-- Editable Small Bottom Note -->
+          <div>
+            <label for="memoryNoteInput" class="block text-[11px] font-bold text-[#6b5882] mb-1">
+              Small Bottom Note
+            </label>
+            <textarea
+              id="memoryNoteInput"
+              rows="2"
+              maxlength="180"
+              placeholder="Write a sweet little note for this memory..."
+              class="w-full px-3 py-2 rounded-xl bg-white/95 border border-[#ffd6e5] text-xs text-[#332445] leading-relaxed focus:outline-none focus:border-[#e16495]"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Prev / Next Memory Buttons -->
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <button
+            type="button"
+            id="btnPrevMemory"
+            class="btn-soft px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            ← Prev
+          </button>
+
+          <button
+            type="button"
+            id="btnNextMemory"
+            class="btn-lavender px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            Next →
+          </button>
+        </div>
+
+        <!-- Bottom Navigation to Letter or Start Over -->
+        <div class="pt-3 border-t border-[#e6d7ff] flex items-center justify-between gap-2">
+          <button
+            type="button"
+            id="btnBackToLetter"
+            class="btn-soft px-4 py-2 rounded-full text-xs font-bold cursor-pointer"
+          >
+            ← Back to Letter
+          </button>
+
+          <button
+            type="button"
+            id="btnStartOver"
+            class="btn-blush px-4 py-2 rounded-full text-xs font-bold cursor-pointer"
+          >
+            Start Over ↺
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Subtle Footer with Reset Saved Edits -->
+    <footer class="w-full flex items-center justify-between px-3 py-1 text-[11px] text-[#6b5882]">
+      <span>Made with 💜 by <span class="sender-name-text font-semibold">Billy</span></span>
+      <button
+        type="button"
+        id="btnResetSavedEdits"
+        class="underline hover:text-[#332445] font-semibold cursor-pointer"
+      >
+        Reset Saved Edits
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "apology_card_v4_billy_shahruza";
+      const PRIMARY_AUDIO_URL =
+        "https://raw.githubusercontent.com/bhuerta0987/AudioTranscriberAI_Feist---My-Moon-My-Man-Lyrics-.mp3.mp3/main/AudioTranscriberAI_Feist%20-%20My%20Moon%20My%20Man%20(Lyrics).mp3.mp3";
+      const DEFAULT_TRACK_LABEL = "Feist — My Moon My Man";
+
+      const DEFAULT_MEMORY_URLS = [
+        "https://raw.githubusercontent.com/bhuerta0987/AudioTranscriberAI_Feist---My-Moon-My-Man-Lyrics-.mp3.mp3/main/IMG_4983.jpeg",
+        "https://raw.githubusercontent.com/bhuerta0987/AudioTranscriberAI_Feist---My-Moon-My-Man-Lyrics-.mp3.mp3/main/IMG_5003.jpeg",
+        "https://raw.githubusercontent.com/bhuerta0987/AudioTranscriberAI_Feist---My-Moon-My-Man-Lyrics-.mp3.mp3/main/IMG_5028_still.jpeg",
+        "https://raw.githubusercontent.com/bhuerta0987/AudioTranscriberAI_Feist---My-Moon-My-Man-Lyrics-.mp3.mp3/main/IMG_5067.jpeg"
+      ];
+
+      // Permanent message for the "Owning My Mistakes" slide
+      const DEFAULT_APOLOGY_1 =
+        "Sorry for being an ignorant piece of shit and all the times I\u2019ve made you feel upset, overwhelmed, or anything less than happy, you never deserved that but what I really want us both to remember is how much happiness we brought into each other\u2019s lives like the smiles we shared and all the little moments that became something special simply because we experienced them together as partners even the simplest moments with you meant more to me than words could ever explain and I hope they meant just as much to you but no matter what you\u2019ll always have a special place in my heart you milashka <3";
+
+      // Permanent message for slide step 2
+      const DEFAULT_APOLOGY_2 =
+        "So I'll reap what I sow, but this is a lesson I'll grow from and become a better person for future us and you\u2019ll be surprised at the change that occurred and you\u2019ll be proud of it but I wanna say I just hope you don\u2019t get scratched by anymore cats simply because your hands are as beautiful as you are and it also gives you allergies as well so I hope the cats in this little project of mine don\u2019t end up scratching you because then you\u2019ll make me responsible for it and then you might just kill me for real this time lol and make sure you are taking your vitamins and everything for your health because ik you told me before that you are very delicate health wise and take care of yourself during the night make sure you have a light on because I don\u2019t want any spooky monsters kidnapping you in the middle of the night for I am not there to rescue you \ud83d\ude2d";
+
+      // Permanent letter message
+      const DEFAULT_LETTER_BODY =
+        "Anyways I just wanted to let you know that every single time we spent together I really enjoyed it especially when I first kissed your hand it gave me butterflies in a good way and then came our first kiss and yeahhh that made me super duper nervous and it made me feel excited like a child opening presents during Christmas morning and it turned into a core memory for me and will always hold a special place in my heart just as much as you will and more than anything I want to see you smiling again and I wanna be the reason you do and last thing maybe I do wanna talk about POLITICS this time you made me wanna crave talking about it all now because it\u2019s very interesting but I love you shaki and I hope you enjoyed this mini project I created for you \ud83c\udf37";
+
+      const DEFAULT_FIRST_MEMORY_TITLE = "Beach memory";
+      const DEFAULT_FIRST_MEMORY_NOTE =
+        "Look it's Fred our favorite seagull that outshined the rest & obviously this was the night we ran into the ocean & I got more sick but I was hoppy knowing you were enjoying urself";
+      const DEFAULT_FOURTH_MEMORY_TITLE = "First Russian word you taught me....";
+      const DEFAULT_FOURTH_MEMORY_NOTE =
+        "I'll never forget this moment where you taught me these russian words like milaya, súka blyat, and idi nakhuy, I wish you would had taught me other words besides vulgar ones Imfaoo";
+
+      const DEFAULT_MEMORY_ITEMS = [
+        {
+          photo: DEFAULT_MEMORY_URLS[0],
+          title: DEFAULT_FIRST_MEMORY_TITLE,
+          note: DEFAULT_FIRST_MEMORY_NOTE
+        },
+        {
+          photo: DEFAULT_MEMORY_URLS[1],
+          title: "Chaikhona Lazzat",
+          note: "I enjoyed this night because you introduced me to some delicious food like those Manty with lamb dumplings I'm grateful to you for introducing me to your cultures cuisines cutie :)"
+        },
+        {
+          photo: DEFAULT_MEMORY_URLS[2],
+          title: "Medieval times",
+          note: "Seeing you cheering excitingly and with such enthusiasm made me the happiest because you were enjoying yourself and it made me smile even though your throat ended up hurting lol"
+        },
+        {
+          photo: DEFAULT_MEMORY_URLS[3],
+          title: DEFAULT_FOURTH_MEMORY_TITLE,
+          note: DEFAULT_FOURTH_MEMORY_NOTE
+        }
+      ];
+
+      const DANCING_CAT_SLIDES = [
+        {
+          title: "Peace-Offering Wiggle 💃",
+          caption: "Doing a tiny goofy dance hoping to soften your day and earn a tiny smile.",
+          fur: "#e6d7ff",
+          animClass: "cat-dance-groove",
+          showCrown: false,
+          sparkleL: "♪",
+          sparkleR: "✦"
+        },
+        {
+          title: "No More Defensiveness 🐾",
+          caption: "Bouncing out the stubbornness and trading it for patience and an open heart.",
+          fur: "#ffd6e5",
+          animClass: "cat-dance-hop",
+          showCrown: false,
+          sparkleL: "💜",
+          sparkleR: "♫"
+        },
+        {
+          title: "Flower Crown Softness 🌸",
+          caption: "Sending calm, gentle vibes while My Moon My Man plays in the background.",
+          fur: "#f3ecff",
+          animClass: "cat-dance-sway",
+          showCrown: true,
+          sparkleL: "🌸",
+          sparkleR: "✦"
+        },
+        {
+          title: "Special Delivery Ahead 💌",
+          caption: "One last happy twirl before introducing our striped tabby messenger with roses!",
+          fur: "#e6d7ff",
+          animClass: "cat-dance-twirl",
+          showCrown: true,
+          sparkleL: "💌",
+          sparkleR: "♥"
+        }
+      ];
+
+      function createDefaultState() {
+        return {
+          herName: "Shahruza",
+          yourName: "Billy",
+          apology1: DEFAULT_APOLOGY_1,
+          letterBody: DEFAULT_LETTER_BODY,
+          memories: DEFAULT_MEMORY_ITEMS.map((item) => ({
+            photo: item.photo,
+            title: item.title,
+            note: item.note
+          }))
+        };
+      }
+
+      let appState = createDefaultState();
+      let currentScreen = 0;
+      let currentCatSlide = 0;
+      let currentMemoryIndex = 0;
+
+      // Single HTMLAudioElement + resilient fallback state
+      let audioPlayer = null;
+      let isAudioPlaying = false;
+      let localAudioObjectUrl = null;
+      let remoteBlobObjectUrl = null;
+      let blobFetchAttempted = false;
+      let currentTrackTitle = DEFAULT_TRACK_LABEL;
+      let audioPlaybackRequested = false;
+
+      // Typewriter & envelope transition guards
+      let typewriterTimer = null;
+      let envelopeTimer = null;
+
+      /* =========================================================
+         LOCALSTORAGE PERSISTENCE
+         ========================================================= */
+      function normalizeLetterText(letterText) {
+        if (typeof letterText !== "string" || !letterText.trim()) {
+          return DEFAULT_LETTER_BODY;
+        }
+        return letterText;
+      }
+
+      function normalizeMemoryNoteText(noteText, memIndex) {
+        const defaultNote =
+          memIndex === 0
+            ? DEFAULT_FIRST_MEMORY_NOTE
+            : memIndex === 3
+            ? DEFAULT_FOURTH_MEMORY_NOTE
+            : DEFAULT_MEMORY_ITEMS[memIndex].note;
+
+        if (typeof noteText !== "string" || !noteText.trim()) {
+          return defaultNote;
+        }
+
+        if (memIndex === 3) {
+          return noteText.replace(/\bmilli\b/gi, "milaya");
+        }
+
+        return noteText;
+      }
+
+      function savePersistentData() {
+        try {
+          const payload = {
+            herName: appState.herName,
+            yourName: appState.yourName,
+            apology1:
+              typeof appState.apology1 === "string" && appState.apology1.trim()
+                ? appState.apology1
+                : DEFAULT_APOLOGY_1,
+            letterBody: normalizeLetterText(appState.letterBody),
+            memories: appState.memories.map((m, idx) => ({
+              photo: m.photo && m.photo.trim() ? m.photo : DEFAULT_MEMORY_URLS[idx],
+              title:
+                typeof m.title === "string" && m.title.trim()
+                  ? m.title
+                  : DEFAULT_MEMORY_ITEMS[idx].title,
+              note: normalizeMemoryNoteText(m.note, idx)
+            }))
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignore quota or storage security errors
+        }
+      }
+
+      function loadPersistentData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (!saved || typeof saved !== "object") return;
+
+          if (typeof saved.herName === "string" && saved.herName.trim()) {
+            appState.herName = saved.herName;
+          }
+          if (typeof saved.yourName === "string" && saved.yourName.trim()) {
+            appState.yourName = saved.yourName;
+          }
+          if (typeof saved.apology1 === "string" && saved.apology1.trim()) {
+            appState.apology1 = saved.apology1;
+          } else {
+            appState.apology1 = DEFAULT_APOLOGY_1;
+          }
+          appState.letterBody = normalizeLetterText(saved.letterBody);
+          if (Array.isArray(saved.memories)) {
+            for (let i = 0; i < 4; i++) {
+              const fallbackItem = DEFAULT_MEMORY_ITEMS[i];
+              const item = saved.memories[i];
+              if (item && typeof item === "object") {
+                const validPhoto =
+                  typeof item.photo === "string" &&
+                  item.photo.trim().length > 0 &&
+                  (item.photo.startsWith("https://") || item.photo.startsWith("data:image/"))
+                    ? item.photo
+                    : fallbackItem.photo;
+
+                appState.memories[i] = {
+                  photo: validPhoto,
+                  title:
+                    typeof item.title === "string" && item.title.trim().length > 0
+                      ? item.title
+                      : fallbackItem.title,
+                  note: normalizeMemoryNoteText(item.note, i)
+                };
+              } else {
+                appState.memories[i] = {
+                  photo: fallbackItem.photo,
+                  title: fallbackItem.title,
+                  note: fallbackItem.note
+                };
+              }
+            }
+          }
+        } catch (err) {
+          // Ignore malformed JSON
+        }
+      }
+
+      function clearPersistentData() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // Ignore storage errors
+        }
+        appState = createDefaultState();
+        syncAllTextBindings();
+        renderMemoryCard();
+      }
+
+      /* =========================================================
+         SOUNDTRACK AUDIO ENGINE (SINGLE HTMLAudioElement + RESILIENT FALLBACKS)
+         ========================================================= */
+      function getEffectiveAudioSource() {
+        return localAudioObjectUrl || remoteBlobObjectUrl || PRIMARY_AUDIO_URL;
+      }
+
+      function showFallbackAudioPlayer(srcUrl) {
+        const container = document.getElementById("audioFallbackContainer");
+        const fallbackEl = document.getElementById("directFallbackAudio");
+        if (container && fallbackEl) {
+          const targetSrc = srcUrl || getEffectiveAudioSource();
+          if (targetSrc && fallbackEl.getAttribute("src") !== targetSrc) {
+            fallbackEl.setAttribute("src", targetSrc);
+            try {
+              fallbackEl.load();
+            } catch (err) {
+              // Ignore load errors on fallback element
+            }
+          }
+          container.classList.remove("hidden");
+        }
+      }
+
+      function hideFallbackAudioPlayer() {
+        const container = document.getElementById("audioFallbackContainer");
+        const fallbackEl = document.getElementById("directFallbackAudio");
+        if (fallbackEl && !fallbackEl.paused) {
+          try {
+            fallbackEl.pause();
+          } catch (err) {
+            // Ignore pause errors
+          }
+        }
+        if (container) {
+          container.classList.add("hidden");
+        }
+      }
+
+      function setAudioUi(badgeText, subText, playing) {
+        isAudioPlaying = playing;
+        const badgeEl = document.getElementById("audioStatusBadge");
+        const subEl = document.getElementById("audioHelperSubtext");
+        const toggleBtn = document.getElementById("audioToggleBtn");
+        const toggleLabel = document.getElementById("audioToggleLabel");
+        const titleEl = document.getElementById("trackTitleDisplay");
+
+        if (titleEl) titleEl.textContent = currentTrackTitle;
+        if (badgeEl) badgeEl.textContent = badgeText;
+        if (subEl) subEl.textContent = subText;
+        if (toggleLabel) toggleLabel.textContent = playing ? "❚❚ Pause" : "▶ Play";
+        if (toggleBtn) toggleBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+      }
+
+      function tryFetchRemoteBlobAndPlay() {
+        if (localAudioObjectUrl || remoteBlobObjectUrl || blobFetchAttempted) {
+          showFallbackAudioPlayer(getEffectiveAudioSource());
+          setAudioUi(
+            "Controls Ready",
+            "Use the built-in audio controls below or pick 📁 File",
+            false
+          );
+          return;
+        }
+
+        blobFetchAttempted = true;
+        setAudioUi("Fetching Audio", "Trying direct fetch fallback...", false);
+
+        if (typeof fetch !== "function") {
+          showFallbackAudioPlayer(PRIMARY_AUDIO_URL);
+          setAudioUi("Controls Ready", "Press play on the audio bar below or pick 📁 File", false);
+          return;
+        }
+
+        fetch(PRIMARY_AUDIO_URL, { mode: "cors" })
+          .then((resp) => {
+            if (!resp || !resp.ok) {
+              throw new Error("Fetch response not OK");
+            }
+            return resp.blob();
+          })
+          .then((blob) => {
+            if (!blob || blob.size === 0) {
+              throw new Error("Empty audio blob");
+            }
+            const audioBlob = blob.type && blob.type.startsWith("audio/")
+              ? blob
+              : new Blob([blob], { type: "audio/mpeg" });
+            remoteBlobObjectUrl = URL.createObjectURL(audioBlob);
+
+            if (audioPlayer && !localAudioObjectUrl) {
+              audioPlayer.setAttribute("src", remoteBlobObjectUrl);
+              try {
+                audioPlayer.load();
+              } catch (err) {
+                // Ignore load error
+              }
+            }
+            showFallbackAudioPlayer(remoteBlobObjectUrl);
+
+            if (audioPlayer && audioPlaybackRequested) {
+              try {
+                const p = audioPlayer.play();
+                if (p && typeof p.then === "function") {
+                  p.then(() => {
+                    hideFallbackAudioPlayer();
+                    setAudioUi("Playing", `Now playing • ${currentTrackTitle}`, true);
+                  }).catch(() => {
+                    showFallbackAudioPlayer(remoteBlobObjectUrl);
+                    setAudioUi("Controls Ready", "Press play on the audio bar below or pick 📁 File", false);
+                  });
+                  return;
+                }
+              } catch (err) {
+                // Fall through to native controls fallback
+              }
+            }
+
+            setAudioUi("Ready", "Tap ▶ Play or use the audio controls below", false);
+          })
+          .catch(() => {
+            showFallbackAudioPlayer(PRIMARY_AUDIO_URL);
+            setAudioUi(
+              "Controls Ready",
+              "Direct stream/fetch blocked — use the audio bar below or pick 📁 File",
+              false
+            );
+          });
+      }
+
+      function initAudioPlayer() {
+        if (!audioPlayer) {
+          audioPlayer = new Audio();
+          audioPlayer.preload = "metadata";
+          audioPlayer.loop = true;
+
+          audioPlayer.addEventListener("canplay", () => {
+            if (!isAudioPlaying && !audioPlaybackRequested) {
+              setAudioUi("Ready", "Tap ▶ Play or click Start → to listen", false);
+            }
+          });
+
+          audioPlayer.addEventListener("playing", () => {
+            audioPlaybackRequested = true;
+            hideFallbackAudioPlayer();
+            setAudioUi("Playing", `Now playing • ${currentTrackTitle}`, true);
+          });
+
+          audioPlayer.addEventListener("pause", () => {
+            if (!audioPlayer.ended) {
+              setAudioUi("Paused", "Tap ▶ Play anytime to resume", false);
+            }
+          });
+
+          audioPlayer.addEventListener("error", () => {
+            const activeSrc = getEffectiveAudioSource();
+            showFallbackAudioPlayer(activeSrc);
+            if (!localAudioObjectUrl && !remoteBlobObjectUrl && !blobFetchAttempted) {
+              tryFetchRemoteBlobAndPlay();
+            } else {
+              setAudioUi(
+                "Controls Ready",
+                "Stream unavailable — use the audio bar below or pick 📁 File",
+                false
+              );
+            }
+          });
+        }
+
+        const desiredSrc = getEffectiveAudioSource();
+        if (audioPlayer.getAttribute("src") !== desiredSrc) {
+          audioPlayer.setAttribute("src", desiredSrc);
+          try {
+            audioPlayer.load();
+          } catch (err) {
+            // Ignore load errors
+          }
+        }
+      }
+
+      function invokeDirectPlay() {
+        initAudioPlayer();
+        audioPlaybackRequested = true;
+        const activeSrc = getEffectiveAudioSource();
+
+        try {
+          if (!audioPlayer.getAttribute("src")) {
+            audioPlayer.setAttribute("src", activeSrc);
+            audioPlayer.load();
+          }
+
+          const playPromise = audioPlayer.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(() => {
+                hideFallbackAudioPlayer();
+                setAudioUi("Playing", `Now playing • ${currentTrackTitle}`, true);
+              })
+              .catch(() => {
+                showFallbackAudioPlayer(activeSrc);
+                if (!localAudioObjectUrl && !remoteBlobObjectUrl && !blobFetchAttempted) {
+                  tryFetchRemoteBlobAndPlay();
+                } else {
+                  setAudioUi(
+                    "Controls Ready",
+                    "Playback restricted — use the audio bar below or pick 📁 File",
+                    false
+                  );
+                }
+              });
+          } else {
+            hideFallbackAudioPlayer();
+            setAudioUi("Playing", `Now playing • ${currentTrackTitle}`, true);
+          }
+        } catch (err) {
+          showFallbackAudioPlayer(activeSrc);
+          if (!localAudioObjectUrl && !remoteBlobObjectUrl && !blobFetchAttempted) {
+            tryFetchRemoteBlobAndPlay();
+          } else {
+            setAudioUi(
+              "Controls Ready",
+              "Playback restricted — use the audio bar below or pick 📁 File",
+              false
+            );
+          }
+        }
+      }
+
+      function playSoundtrack() {
+        if (audioPlayer && !audioPlayer.paused && isAudioPlaying) {
+          return;
+        }
+        invokeDirectPlay();
+      }
+
+      function toggleSoundtrack() {
+        initAudioPlayer();
+
+        const isCurrentlyPlaying = Boolean(audioPlayer && !audioPlayer.paused && isAudioPlaying);
+        if (!isCurrentlyPlaying) {
+          invokeDirectPlay();
+        } else {
+          audioPlaybackRequested = false;
+          try {
+            audioPlayer.pause();
+          } catch (err) {
+            // Ignore pause errors
+          }
+          setAudioUi("Paused", "Tap ▶ Play anytime to resume", false);
+        }
+      }
+
+      function handleLocalAudioFile(event) {
+        const file = event.target && event.target.files && event.target.files[0];
+        if (!file) return;
+
+        initAudioPlayer();
+        if (localAudioObjectUrl) {
+          URL.revokeObjectURL(localAudioObjectUrl);
+        }
+
+        localAudioObjectUrl = URL.createObjectURL(file);
+        currentTrackTitle = file.name.replace(/\.[^/.]+$/, "");
+        audioPlayer.setAttribute("src", localAudioObjectUrl);
+        try {
+          audioPlayer.load();
+        } catch (err) {
+          // Ignore load errors
+        }
+        audioPlaybackRequested = true;
+
+        try {
+          const playPromise = audioPlayer.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(() => {
+                hideFallbackAudioPlayer();
+                setAudioUi("Playing", `Local file • ${file.name}`, true);
+              })
+              .catch(() => {
+                showFallbackAudioPlayer(localAudioObjectUrl);
+                setAudioUi("Controls Ready", `Loaded ${file.name} — press play on bar below`, false);
+              });
+          } else {
+            hideFallbackAudioPlayer();
+            setAudioUi("Playing", `Local file • ${file.name}`, true);
+          }
+        } catch (err) {
+          showFallbackAudioPlayer(localAudioObjectUrl);
+          setAudioUi("Controls Ready", `Loaded ${file.name} — press play on bar below`, false);
+        }
+
+        event.target.value = "";
+      }
+
+      /* =========================================================
+         UI TEXT BINDINGS & TYPEWRITER
+         ========================================================= */
+      function syncAllTextBindings() {
+        const herDisplay = appState.herName.trim() || "Shahruza";
+        const yourDisplay = appState.yourName.trim() || "Billy";
+
+        document.querySelectorAll(".her-name-text").forEach((el) => {
+          el.textContent = herDisplay;
+        });
+        document.querySelectorAll(".sender-name-text").forEach((el) => {
+          el.textContent = yourDisplay;
+        });
+
+        const herInput = document.getElementById("herNameInput");
+        const yourInput = document.getElementById("yourNameInput");
+        if (herInput && document.activeElement !== herInput) {
+          herInput.value = appState.herName;
+        }
+        if (yourInput && document.activeElement !== yourInput) {
+          yourInput.value = appState.yourName;
+        }
+
+        const letterDisplay = document.getElementById("letterDisplayBody");
+        const letterInput = document.getElementById("letterBodyInput");
+        const normalizedLetter = normalizeLetterText(appState.letterBody);
+        appState.letterBody = normalizedLetter;
+        if (letterDisplay) {
+          letterDisplay.textContent = normalizedLetter;
+        }
+        if (letterInput && document.activeElement !== letterInput) {
+          letterInput.value = normalizedLetter;
+        }
+      }
+
+      function runTypewriter(elementId, fullText) {
+        if (typewriterTimer) {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+        }
+
+        const targetEl = document.getElementById(elementId);
+        if (!targetEl) return;
+
+        targetEl.textContent = "";
+        targetEl.classList.add("typewriter-caret");
+
+        let index = 0;
+        typewriterTimer = setInterval(() => {
+          index += 1;
+          targetEl.textContent = fullText.slice(0, index);
+          if (index >= fullText.length) {
+            clearInterval(typewriterTimer);
+            typewriterTimer = null;
+            targetEl.classList.remove("typewriter-caret");
+          }
+        }, 20);
+      }
+
+      /* =========================================================
+         STRICT BUTTON-ONLY SCREEN NAVIGATION (SCREENS 0..6)
+         ========================================================= */
+      function goToScreen(targetIndex) {
+        if (envelopeTimer) {
+          clearTimeout(envelopeTimer);
+          envelopeTimer = null;
+        }
+
+        const safeIndex = Math.max(0, Math.min(6, Number(targetIndex) || 0));
+        currentScreen = safeIndex;
+
+        for (let i = 0; i <= 6; i++) {
+          const panel = document.getElementById(`screen-${i}`);
+          if (!panel) continue;
+          if (i === safeIndex) {
+            panel.classList.remove("is-active", "is-entering");
+            panel.style.display = "block";
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+            void panel.offsetWidth;
+            panel.classList.remove("is-entering");
+            panel.classList.add("is-active");
+          } else {
+            panel.classList.remove("is-active", "is-entering");
+            panel.style.display = "none";
+          }
+        }
+
+        if (safeIndex === 1) {
+          const apologyOneText =
+            typeof appState.apology1 === "string" && appState.apology1.trim()
+              ? appState.apology1
+              : DEFAULT_APOLOGY_1;
+          runTypewriter("apologyText1", apologyOneText);
+        } else if (safeIndex === 2) {
+          runTypewriter("apologyText2", DEFAULT_APOLOGY_2);
+        } else if (safeIndex === 3) {
+          renderDancingCatSlide();
+        } else if (safeIndex === 4) {
+          const envEl = document.getElementById("pastelEnvelope");
+          if (envEl) envEl.classList.remove("is-opening");
+        } else if (safeIndex === 5) {
+          syncAllTextBindings();
+        } else if (safeIndex === 6) {
+          renderMemoryCard();
+        }
+      }
+
+      /* =========================================================
+         SCREEN 3: DANCING CAT 4-SLIDE SUB-CAROUSEL
+         ========================================================= */
+      function renderDancingCatSlide() {
+        const slide = DANCING_CAT_SLIDES[currentCatSlide] || DANCING_CAT_SLIDES[0];
+
+        const badgeEl = document.getElementById("catDanceCounterBadge");
+        const titleEl = document.getElementById("catDanceTitle");
+        const captionEl = document.getElementById("catDanceCaption");
+        const nextLabelEl = document.getElementById("btnNextCatLabel");
+
+        if (badgeEl) badgeEl.textContent = `Cat Dance ${currentCatSlide + 1} of 4`;
+        if (titleEl) titleEl.textContent = slide.title;
+        if (captionEl) captionEl.textContent = slide.caption;
+        if (nextLabelEl) {
+          nextLabelEl.textContent =
+            currentCatSlide === 3 ? "Continue to Envelope →" : "Next Cat →";
+        }
+
+        const rig = document.getElementById("dancingCatRig");
+        const head = document.getElementById("catDanceHead");
+        const torso = document.getElementById("catDanceTorso");
+        const earL = document.getElementById("catDanceEarL");
+        const earR = document.getElementById("catDanceEarR");
+        const crown = document.getElementById("catDanceCrown");
+        const spL = document.getElementById("catDanceSparkleL");
+        const spR = document.getElementById("catDanceSparkleR");
+
+        if (rig) {
+          rig.setAttribute("class", slide.animClass);
+        }
+        [head, torso, earL, earR].forEach((part) => {
+          if (part) part.setAttribute("fill", slide.fur);
+        });
+        if (crown) crown.setAttribute("opacity", slide.showCrown ? "1" : "0");
+        if (spL) spL.textContent = slide.sparkleL;
+        if (spR) spR.textContent = slide.sparkleR;
+
+        document.querySelectorAll("#catDanceDots .cat-dot").forEach((dot, idx) => {
+          if (idx === currentCatSlide) {
+            dot.classList.remove("bg-[#e6d7ff]", "w-2");
+            dot.classList.add("bg-[#8f6be8]", "w-6");
+          } else {
+            dot.classList.remove("bg-[#8f6be8]", "w-6");
+            dot.classList.add("bg-[#e6d7ff]", "w-2");
+          }
+        });
+      }
+
+      /* =========================================================
+         SCREEN 6: 4-CARD MEMORY CAROUSEL
+         ========================================================= */
+      function renderMemoryCard() {
+        const mem = appState.memories[currentMemoryIndex] || appState.memories[0];
+        const badgeEl = document.getElementById("memoryCounterBadge");
+        const imgEl = document.getElementById("memoryPhotoDisplay");
+        const fallbackEl = document.getElementById("memoryPhotoFallback");
+        const titleInput = document.getElementById("memoryTitleInput");
+        const noteInput = document.getElementById("memoryNoteInput");
+
+        if (badgeEl) badgeEl.textContent = `Memory ${currentMemoryIndex + 1} of 4`;
+
+        if (imgEl && fallbackEl) {
+          fallbackEl.classList.add("hidden");
+          imgEl.classList.remove("hidden");
+          imgEl.alt = mem.title || `Memory ${currentMemoryIndex + 1}`;
+          imgEl.src = mem.photo || DEFAULT_MEMORY_URLS[currentMemoryIndex];
+        }
+
+        if (titleInput && document.activeElement !== titleInput) {
+          titleInput.value = mem.title || "";
+        }
+        if (noteInput && document.activeElement !== noteInput) {
+          noteInput.value = normalizeMemoryNoteText(mem.note, currentMemoryIndex);
+        }
+
+        document.querySelectorAll("#memoryDotsRow .mem-dot").forEach((dot, idx) => {
+          if (idx === currentMemoryIndex) {
+            dot.classList.remove("bg-[#e6d7ff]", "w-2.5");
+            dot.classList.add("bg-[#8f6be8]", "w-6");
+          } else {
+            dot.classList.remove("bg-[#8f6be8]", "w-6");
+            dot.classList.add("bg-[#e6d7ff]", "w-2.5");
+          }
+        });
+      }
+
+      function handleMemoryPhotoUpload(event) {
+        const file = event.target && event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const targetMemIdx = currentMemoryIndex;
+        const reader = new FileReader();
+        reader.onload = function (loadEvent) {
+          const result = loadEvent.target && loadEvent.target.result;
+          if (typeof result === "string" && result.startsWith("data:image/")) {
+            appState.memories[targetMemIdx].photo = result;
+            savePersistentData();
+            if (currentMemoryIndex === targetMemIdx) {
+              renderMemoryCard();
+            }
+          }
+        };
+        reader.readAsDataURL(file);
+        event.target.value = "";
+      }
+
+      /* =========================================================
+         AMBIENT FLOATING ACCENTS
+         ========================================================= */
+      function populateAmbientAccents() {
+        const layer = document.getElementById("ambientLayer");
+        if (!layer) return;
+
+        const glyphs = ["💜", "🌸", "✦", "🤍", "✨"];
+        for (let i = 0; i < 14; i++) {
+          const span = document.createElement("span");
+          span.className = "ambient-float";
+          span.textContent = glyphs[i % glyphs.length];
+          span.style.left = `${(i * 7.2 + 3) % 96}%`;
+          span.style.fontSize = `${12 + (i % 3) * 4}px`;
+          span.style.animationDuration = `${11 + (i % 5) * 2.4}s`;
+          span.style.animationDelay = `${-(i * 1.3)}s`;
+          layer.appendChild(span);
+        }
+      }
+
+      /* =========================================================
+         EVENT WIRING ON DOMCONTENTLOADED
+         ========================================================= */
+      document.addEventListener("DOMContentLoaded", () => {
+        loadPersistentData();
+        initAudioPlayer();
+        populateAmbientAccents();
+        syncAllTextBindings();
+        goToScreen(0);
+
+        // Soundtrack controls
+        document.getElementById("audioToggleBtn").addEventListener("click", toggleSoundtrack);
+        document.getElementById("audioFileInput").addEventListener("change", handleLocalAudioFile);
+
+        const fallbackAudioEl = document.getElementById("directFallbackAudio");
+        if (fallbackAudioEl) {
+          fallbackAudioEl.addEventListener("play", () => {
+            audioPlaybackRequested = true;
+            setAudioUi("Playing", `Now playing • ${currentTrackTitle}`, true);
+          });
+          fallbackAudioEl.addEventListener("pause", () => {
+            if (!fallbackAudioEl.ended && (!audioPlayer || audioPlayer.paused)) {
+              setAudioUi("Paused", "Tap ▶ Play anytime to resume", false);
+            }
+          });
+          fallbackAudioEl.addEventListener("error", () => {
+            setAudioUi(
+              "File Needed",
+              "Direct audio blocked in preview — pick 📁 File to play local MP3",
+              false
+            );
+          });
+        }
+
+        // Screen 0: Edit Names drawer & Start button
+        const editNamesDrawer = document.getElementById("editNamesDrawer");
+        const toggleEditNamesBtn = document.getElementById("toggleEditNamesBtn");
+
+        toggleEditNamesBtn.addEventListener("click", () => {
+          const isHidden = editNamesDrawer.classList.toggle("hidden");
+          toggleEditNamesBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+
+        document.getElementById("closeEditNamesBtn").addEventListener("click", () => {
+          editNamesDrawer.classList.add("hidden");
+          toggleEditNamesBtn.setAttribute("aria-expanded", "false");
+        });
+
+        document.getElementById("herNameInput").addEventListener("input", (e) => {
+          appState.herName = e.target.value;
+          syncAllTextBindings();
+          savePersistentData();
+        });
+
+        document.getElementById("yourNameInput").addEventListener("input", (e) => {
+          appState.yourName = e.target.value;
+          syncAllTextBindings();
+          savePersistentData();
+        });
+
+        document.getElementById("btnStartStory").addEventListener("click", () => {
+          playSoundtrack();
+          goToScreen(1);
+        });
+
+        // Screen 1 navigation
+        document.getElementById("btnS1Back").addEventListener("click", () => goToScreen(0));
+        document.getElementById("btnS1Next").addEventListener("click", () => {
+          playSoundtrack();
+          goToScreen(2);
+        });
+
+        // Screen 2 navigation
+        document.getElementById("btnS2Back").addEventListener("click", () => goToScreen(1));
+        document.getElementById("btnS2Next").addEventListener("click", () => {
+          playSoundtrack();
+          currentCatSlide = 0;
+          goToScreen(3);
+        });
+
+        // Screen 3: 4-slide dancing cat navigation
+        document.getElementById("btnPrevCat").addEventListener("click", () => {
+          if (currentCatSlide > 0) {
+            currentCatSlide -= 1;
+            renderDancingCatSlide();
+          } else {
+            goToScreen(2);
+          }
+        });
+
+        document.getElementById("btnNextCat").addEventListener("click", () => {
+          if (currentCatSlide < 3) {
+            currentCatSlide += 1;
+            renderDancingCatSlide();
+          } else {
+            goToScreen(4);
+          }
+        });
+
+        // Screen 4: Pastel envelope + tabby cat with pink roses
+        document.getElementById("btnS4Back").addEventListener("click", () => {
+          currentCatSlide = 3;
+          goToScreen(3);
+        });
+
+        document.getElementById("btnOpenEnvelope").addEventListener("click", () => {
+          const envEl = document.getElementById("pastelEnvelope");
+          if (envEl) envEl.classList.add("is-opening");
+          envelopeTimer = setTimeout(() => {
+            goToScreen(5);
+          }, 720);
+        });
+
+        // Screen 5: Apology Letter & inline editor
+        const editLetterDrawer = document.getElementById("editLetterDrawer");
+        const toggleEditLetterBtn = document.getElementById("toggleEditLetterBtn");
+
+        toggleEditLetterBtn.addEventListener("click", () => {
+          const isHidden = editLetterDrawer.classList.toggle("hidden");
+          toggleEditLetterBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+
+        document.getElementById("closeEditLetterBtn").addEventListener("click", () => {
+          editLetterDrawer.classList.add("hidden");
+          toggleEditLetterBtn.setAttribute("aria-expanded", "false");
+        });
+
+        document.getElementById("letterBodyInput").addEventListener("input", (e) => {
+          appState.letterBody = normalizeLetterText(e.target.value);
+          syncAllTextBindings();
+          savePersistentData();
+        });
+
+        document.getElementById("btnS5Back").addEventListener("click", () => goToScreen(4));
+        document.getElementById("btnSeeMemories").addEventListener("click", () => {
+          currentMemoryIndex = 0;
+          goToScreen(6);
+        });
+
+        // Screen 6: 4-Card Memory Carousel
+        const memoryImgEl = document.getElementById("memoryPhotoDisplay");
+        const memoryFallbackEl = document.getElementById("memoryPhotoFallback");
+        memoryImgEl.addEventListener("error", () => {
+          memoryImgEl.classList.add("hidden");
+          memoryFallbackEl.classList.remove("hidden");
+        });
+
+        document.getElementById("memoryPhotoFileInput").addEventListener("change", handleMemoryPhotoUpload);
+
+        document.getElementById("memoryTitleInput").addEventListener("input", (e) => {
+          appState.memories[currentMemoryIndex].title = e.target.value;
+          savePersistentData();
+        });
+
+        document.getElementById("memoryNoteInput").addEventListener("input", (e) => {
+          appState.memories[currentMemoryIndex].note = normalizeMemoryNoteText(
+            e.target.value,
+            currentMemoryIndex
+          );
+          savePersistentData();
+        });
+
+        document.getElementById("btnPrevMemory").addEventListener("click", () => {
+          currentMemoryIndex = (currentMemoryIndex - 1 + 4) % 4;
+          renderMemoryCard();
+        });
+
+        document.getElementById("btnNextMemory").addEventListener("click", () => {
+          currentMemoryIndex = (currentMemoryIndex + 1) % 4;
+          renderMemoryCard();
+        });
+
+        document.querySelectorAll("#memoryDotsRow .mem-dot").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            const idx = Number(dot.getAttribute("data-mem-idx"));
+            if (!Number.isNaN(idx)) {
+              currentMemoryIndex = idx;
+              renderMemoryCard();
+            }
+          });
+        });
+
+        document.getElementById("btnBackToLetter").addEventListener("click", () => goToScreen(5));
+        document.getElementById("btnStartOver").addEventListener("click", () => {
+          currentCatSlide = 0;
+          currentMemoryIndex = 0;
+          goToScreen(0);
+        });
+
+        // Footer Reset Saved Edits
+        document.getElementById("btnResetSavedEdits").addEventListener("click", () => {
+          clearPersistentData();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
